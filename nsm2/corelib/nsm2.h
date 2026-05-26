@@ -1,0 +1,1 @@
+../daemon/nsm2.h

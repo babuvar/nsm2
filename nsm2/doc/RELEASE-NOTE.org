@@ -1,0 +1,2051 @@
+* version 1.9.47 - 2017.06.13 (starting point)
+  - starting point for this RELEASE-NOTE.org
+* version 1.9.50 - 2017.10.02 (crucial and suspicious fixes)
+  - tar-ball was not saved for 1.9.48 and 1.9.49
+  - change is only in nsmd2.cc
+** 18 blocks changes in nsmd2.cc
+  1.  l.44   version number and revision history comment       (no 1977)
+  2.  l.133  NSMD_DBGAFTER/BEFORE changed from 8,16 to 4,8     (no 1977)
+  3.  l.1627 tcpwriteq write < 0: ERRO -> WARN + destroyconn   (in 1977)
+  4.  l.1655 tcpwriteq write == 0: ASRT -> WARN + destroyconn  (no 1977)
+  5.  l.1814 tcpsend DBG commented out                         (no 1977)
+  6.  l.2459 touchsys int pos/siz => uint32 pos/uint16 siz     (in 1977)
+  7.  l.2479 touchsys uint16 qpos/qsiz => uint32/uint16        (in 1977)
+  8.  l.2453 touchsys siz to pars[1] limit to 16-bit           (in 1977)
+  9.  l.3439 do_ackdaemon suppress entry DBG log               (no 1977)
+  10. l.3453 do_ackdaemon add more detailed DBG log            (no 1977)
+  11. l.3478 do_ackdaemon do nothing if newm == oldm           (no 1977)
+  12. l.3491 do_ackdaemon oldd != -1 to connect to deputy      (no 1977)
+  13. l.3563 do_syscpymem seq and sockad in DBG log            (no 1977)
+  14. l.4517 command suppress SYSCPYMEM log                    (in 1977)
+  15. l.4651 tcpaccept strerror fix                            (in 1977)
+  16. l.4739 tcpaccept strerror fix                            (in 1977)
+  17. l.4878 tcprecv suppress DBG log                          (in 1977)
+  18. l.4897 tcprecv DBG log only when error                   (in 1977)
+      
+  - diff 1 => better to include once rest is sorted out
+  - diff 4 => need to survey log files to check if it happens
+  - diff 5 => need to check log files if this is still useful
+  - diff 9,10 => need to check log files if this will be useful
+  - diff 11,12 => need to think about test cases
+  - diff 13 => probably useful
+
+* version 1.9.52 - 2017.10.02 (superseded and suspicious fixes)
+  - tar-ball was not saved for 1.9.51
+  - change is only in nsmd2.cc
+** 11 blocks changed in nsmd2.cc
+  1.  l.47   version number and revision history comment       (no 1977)
+  2.  l.165  global recv_bsizbuf etc used in delconn           (no 1977)
+  3.  l.1961 newconn comment                                   (no 1977)
+  4.  l.1988 newconn recv_bsizbuf init                         (no 1977)
+  5.  l.2039 delconn recv_bsizbuf free and shift               (no 1977)
+  6.  l.2122 destroyconn disappear ASRT => WARN                (no 1977)
+  7.  l.3925 do_newmaster case for master/deputy is NSMCON_NON (ss 1978)
+  8.  l.4726 tcpaccept recv_bsizbuf init                       (no 1977)
+  9.  l.4803 tcprecv local bsizbuf to global recv_bsizbuf      (no 1977)
+  10. l.4837 tcprecv local bsizbuf to global recv_bsizbuf      (no 1977)
+  11. l.4849 tcprecv local bsizbuf to global recv_bsizbuf      (no 1977)
+
+  - diff 1 => better to include once rest is sorted out
+  
+** diff 3
+   probably need more work to improve the comment
+
+** diff 6
+   probably not to happen, need to check all log files
+
+** diff 7
+  (this is to avoid possible double delconn of old D/M and hence needed,
+   superseded in 1978)
+
+** diff 2,4-5,8-11
+  need a test
+
+* version 1.9.53 - 2018.01.11 (delclient client trial)
+** 4 blocks changed in nsmd2.cc
+   1. l.49   version number and revision history comment
+   2. l.2089 destroyconn DELCLIENT dest = -1 for do_delclient  (no 1978)
+   3. l.3264 do_delclient dest = -1 condition                  (no 1978)
+   4. l.3296 do_delclient dest != -1 condition                 (no 1978)
+** diff 2-4
+   - test code to remove orphan client node, by sending DELCLIENT
+     from an nsm2 client "delclient"
+   - removal of an orphan node can be done by "nsmrmnod" program
+* version 1.9.54 - 2018.01.18 (conid fix)
+** 5 blocks changed in nsmd2.cc
+   1. l.50    version number and revision history comment
+   2. l.3211  do_newclient set sys.conid[nodeid] when IamMaster  (ss 1979)
+   3. l.4218  sendreq suppress "no conid?" warning               (in 1978)
+   4. l.4823  tcprecv trial for recvlen == 0 handling            (no 1978)
+   5. l.4901  tcprecv trial for recvlen == 0 handling            (no 1978)
+** diff 2
+   this is a bug fix for conid on a master nsmd2 host was not properly
+   set, see more details in nsm2-1979
+** diff 4-5
+   unused
+
+* version 1.9.55 - 2018.01.18 (unused: fdset skip trial)
+** 2 blocks changed in nsmd2.cc
+   1. l.5083 fdset_skip is introduced
+   2. l.5104 fdset_skip logic
+** main target
+   
+   This looks like a unsuccessful trial in nsmd_loop to avoid that
+   select prefers smaller conid.  This trial was not fully tested and
+   disappered in 1.9.59.
+
+   Revisited in 1.9.82 with test1982-fire program, but the change does
+   not seem to be useful.
+
+* version 1.9.56 - 2018.01.20 (unused: nsmlib_selectu)
+** main target
+   nsmlib_selectu is added to be able to control the wait time in
+   microsec unit.  It is disappeared at 1.9.59 rollback
+   
+* version 1.9.57 - 2018.01.21 (b2lib update)
+** updates:
+   - b2nsm_wait can wait in micro-second unit, but this feature is
+     disappeared in 1.9.59 rollback
+   - b2nsm_nodename is added, disappeared in 1.9.59 but reappeared in
+     1.9.69
+
+* version 1.9.58 - 2018.01.24 (smarter recv message)
+** 6 blocks of changes in nsmd2.cc 
+
+   1. l.51   revision update
+   2. l.257  NSMCMD_NEWREQ is printable       (in 1962)
+   3. l.3015 do_newreq comment out entry DBG  (no 1982)
+   4. l.4562 command print dmsg.datap         (in 1982)
+   5. l.4597 command more info in LOG recv    (in 1982)
+   6. l.5261 main -b option logfp=stdout      (no 1982)
+
+* version 1.9.59 - 2018.03.26 (roll back to 1.9.47)
+  - nsmd2.cc rolled back to 1.9.47 version, since nsmd2 update
+  - nsmd2: -o option is renamed to -O since nsmd2 was running with -o
+    option in many places and log files were not saved.
+* version 1.9.62 - 2018.03.29 (* touchsys uint32 pos fix, improve LOG)
+** 17 blocks of changes in nsmd2.cc
+   
+   1. l.45   revision update
+   2. l.246  NSMCMD_NEWREQ is printable (resore 1958)
+   3. l.1044 shmclean conp->nid, pid set to -1
+   4. l.2001 delconn sys.conid table update
+   5. l.2456 touchsys uint32_t pos, uint16_t siz
+   6. l.2476 touchsys uint32_t qpos, uint16_t qsiz
+   7. l.2540 touchsys limit pars[1] to be 16-bit
+   8. l.3543 do_syscpymem limit siz to be 16-bit
+   9. l.3551 do_syscpymem (blank, no change)
+  10. l.3666 do_reqcpymem limit siz to be 16-bit
+  11. l.3683 do_reqcpymem limit siz to be 16-bit
+  12. l.4147 sendreq DBG change fo conid = 0 case
+  13. l.4490 command more info in LOG recv (restore 1958)
+  14. l.4657 tcpaccept WARN fix
+  15. l.4745 tcpaccept WARN fix
+  16. l.4885 tcprecv suppress LOG
+  17. l.4903 tcprecv suppress LOG
+   
+** other updates in nsminfo2.cc and nsmlib2.h
+ - nsminfo2.cc update to print hostname instead of ip
+ - nsmlib2.h update, nsmlib_parsefile should return NSMparse * instead
+   of char *
+   
+* version 1.9.64 - 2018.04.12 (nsminfo2 update)
+** nsminfo2.cc fix
+ - for the case with no hostentptr from gethostbyaddr_r
+ - nsmd2.cc is unchanged except for the version number, but nsminfo2.o
+   is updated
+
+** other updates
+ - Makefile cleanup
+
+* version 1.9.65 - 2018.04.17 (log message update only)
+* version 1.9.66 - 2018.04.23 (* write error handling)
+** 4 blocks of changes in nsmd2.cc
+   1. l.50   revision update
+   2. l.1633 tcpwriteq when write error do destroyconn
+   3. l.2002 delcon LOG added
+   4. l.5218 version number to be printed at usage
+
+* version 1.9.67 - 2018.04.30 (print datap and last sent/recv)
+** 12 blocks of changes in nsmd2.cc
+   1. l.51   revision update
+   2. l.151  global nsmd_lastmsg added
+   3. l.328  nsmd_dbg changed from void to const char *
+   4. l.568  nsmd_datatoprint added
+   5. l.870  nsmd_dbg changed to return nsmd_dbgbuf[i]
+   6. l.1701 tcpwriteq call nsmd_datatoprint and samve nsmd_lastmsg
+   7. l.2053 delconn print nsmd_lastmsg
+   8. l.2076 delconn shift nsmd_lastmsg
+   9. l.4215 sendreq call nsmd_datatoprint instead of printing here
+  10. l.4957 (no change)
+  11. l.5009 tcprecv update nsmd_lastmsg and call nsmd_datatoprint
+  12. l.5196 tinfo log fix
+
+* version 1.9.68 - 2018.05.02 (print datap and last sent/recv)
+** fix
+  - all DBG message was printed by fixes in 1.9.67 -> fixed
+  
+** 12 blocks of changes in nsmd2.cc
+* version 1.9.69 - 2018.05.04 (b2nsm library update)
+** restored
+  - b2nsm_nodename restored from 1957
+
+* version 1.9.70 - 2018.05.15 (* int16 fix for usrcpymem)
+** 2 blocks of changes in nsmd2.cc
+   1. l.53   revision update
+   2. l.3472 do_usrscpymem owner and dtsiz are int16_t and uint16_t
+             instead of int32_t, and more checks for badcpymem
+
+* version 1.9.73 - 2018.05.23 (unused: delcon in tcprecv trial)
+** 10 blocks of changes in nsmd2.cc
+   1. l.54   revision update
+   2. l.340  tcprecv delcon parameter
+   3. l.2066 delconn call tcpvrecv with delcon=1
+   4. l.4856 tcprecv delcon parameter
+   5. l.4867 tcprecv static sockbuf
+   6. l.4910 tcprecv bsiz0
+   7. l.4922 tcprecv sockbuf
+   8. l.4951 tcprecv check sockbuf if it would block
+   9. l.5041 tcprecv log bsiz0
+  10. l.5213 loop call tcprecv with delcon=0
+
+** comment
+  - this update was rolled back in 1.9.74, need more check
+
+** other updates
+ - nsminfo2 print version and more options in usage
+
+* version 1.9.74 - 2018.07.09 (nsmlib memory leak fix, nsmd2 roll back to 1970)
+** nsmparse.h update
+ - nsmlib_parsefree is added
+** nsmparse.c update
+ - memory leak search code is added
+ - extra 4 byte in nsmparse_malloc
+ - nsmlib_parsefree is added to handle extra 4 bytes
+ - goto parseerr_return upon error to free memory
+** nsmlib2.c update
+ - nsmparse.h is included
+ - nsmlib_malloc and nsmlib_free are added
+ - nsmlib_openmem check locally and add one second penaly if not found
+ - nsmlib_openmem one second penalty if error in recvpar
+ - nsmlib_init one second penalty if error
+ - nsmlib_init free, shutdown, shmdt upon error
+** belle2nsm.h
+ - b2nsm_getwrapptr, b2nsm_setwrapptr, b2nsm_reqid are added
+** belle2nsm.c
+ - b2nsm_getwrapptr, b2nsm_setwrapptr, b2nsm_reqid are added
+
+* version 1.9.75 - 2018.07.11 (more fix in nsmlib)
+** nsmlib2.c udpate
+ - fix a bug in 1974 fix
+** belle2nsm.h
+ - drop const fom b2nsm_getwrapptrand b2nsm_setwrapptr
+** belle2nsm.c
+ - since wrapptr is already used by b2nsm, one more wrapping is added
+
+* version 1.9.76 - 2018.08.01 (b2nsm_term and suspended client handling)
+- (this file is not included in nsm2-1976.tgz)
+- first update after Belle II phase 2 run
+- not for deployment to Belle II
+** target:
+  - add b2nsm_term function
+  - fix the case nsmd2 does not start when a SUSPENDED client process
+    attaches to the shared memory
+** updates:
+  - b2nsm_term is added to b2lib
+  - nsmlib_term is added to corelib
+** fixes:
+  - nsmd_destroy_clients is fully rewritten:
+    5 step procedure to kill clients
+    1st step is to check if processes exist with kill -0
+    2nd step is to gently kill with kill -TERM
+    3rd step is to check if processes are killed
+    4th step is to anyway kill with kill -KILL
+    5th step is to check if processes are killed
+  - during these steps, it still accepts TCP/UDP messages to catch
+    if the client is gracefully closed by b2nsm_term
+  - with updated nsmd_destroy_clients, nsmd2 can kill SUSPENDED
+    processes
+  - log message clean up around nsmd_shmget / nsmd_initshm
+  - retry nsmd_shmget if nsmd_destroy_clients actually killed processes
+    (ideally, better to check nattch, but code will be more complicated)
+  - suggest to check with "lsof" in the warning message, if it does not
+    work
+** test procedure:
+ 1. to test b2nsm_term
+    - run testclient/b2nsm_term/b2nsm_term test
+    - run testclient/c++example/nsm2sh
+    - from nsm2sh type: start test 1
+    - from nsm2sh type: stop test
+    - then b2nsm_term is called and sleep fro 30 second 
+    - check with nsminfo2 and ipcs that the process is actually not
+      in NSM2
+    - check if another b2nsm_init works fine
+ 2. to test SUSPENDED process
+    - run nsmd2
+    - run a client
+    - suspend the client
+    - kill -KILL nsmd2
+    - run a new nsmd2
+    This procedure gives unclear WARNING with nsmd2 1975 and it never
+    starts up, but with nsmd2 1976 it kills the suspended process and
+    nsmd2 is correctly started.
+** related to do list:
+ - client process should be able to catch SIGTERM and call b2nsm_term
+   to avoid being killed by SIGKILL, but calling b2nsm_term from a
+   signal handler could make unexpected effect.
+ - all b2lib/corelib functions should be aware of b2nsm_term being
+   called.  ==> future to do item
+
+* version 1.9.77 - 2018.08.02 (nsmlib_init shmget race condition fix)
+** main target:
+  - fix the race condition (?) at nsmd2 startup and nsmlib_init
+
+** additional update - example source file reorganized:
+  - Makefile is updated for easier modification
+  - client.cc is renamed to client_sig.cc,
+    client_wait.cc version is renamed to client.cc,
+  - calc_crc32 is now in a separate file: calc_crc32.cc
+  - fix for b2nsm_init2 return code
+  - avoid using corelib function when b2nsm functions are used
+    
+** how to reproduce:
+  - comment out sleep(1) one second penalty in nsmlib2.c (5 places)
+  - run initloop.c before starting nsmd2
+  - start nsmd2 in background
+    => shmget key=8120 existing with nattch=1 id=8716292 (?)
+  - start nsmd2 in foreground (-O option)
+    => b2nsm_init does not work with error
+    INIT socket(sock_dgram): Transport endpoint is not connected
+    ERROR: nsmlib_checkif: socket
+  (this error happens when there are two network interfaces: eth0 and
+   wlan0, but it does not happen when there is only wlan0)
+
+** race condition for shmget:
+  - nsmd once tries to create a shared memory and release before fork
+    to the background process (dry run)
+  - this shared memory is released before fork
+  - but, if a client process attaches to the shared memory during the
+    dry run, this shared memory is *not* released
+  - then the background process fails to properly initialize the shared
+    memory
+
+** nsmlib unclosed pipe upon error:
+  - "ERROR: nsmlib_checkif: socket" means socket system call fails
+  - by checking /proc/<pid>/fd, there are already 1024 fds
+  - most of them are pipe:[xxxxxxx]  (xxxxxxx is some number)
+  - pipe was not freed upon error, consumed up to the limit, and
+    socket was unavailable when needed
+
+** bad USRCPYMEM message in log file
+   - timeline of deputy node as follows
+     12:31:49.004 recv NEWDAEMON
+     12:31:49.005 ACCEPT connection
+     12:31:49.015 recv REQCPYMEM
+     12:31:49.016 recv REQCPYMEM
+     12:31:49.017 recv REQCPYMEM
+     12:31:49.018 recv REQCPYMEM
+     12:31:49.019 recv REQCPYMEM
+     12:31:49.020 recv REQCPYMEM
+     12:31:49.021 recv READY
+     12:31:49.930 DBG: syscpymem
+     12:31:49.930 bad USRCPYMEM
+     12:31:49.968 DBG: syscpymem
+   - timeline of master node as follows
+     12:31:49.001 CONNECT
+     12:31:49.012 DBG: syscpymem
+     12:31:49.017 send READY
+     12:31:49.926 ACCEPT connection (local)
+     12:31:49.926 allocmem: NAKAO 1488 bytes
+     
+** how to solve shmget problem:
+  - shared memory should not be created in the dry run
+  - dryrun flag is inherited into nsmd_shmopen and nsmd_shmget
+  - nsmd_dying flag is renamed to nsmd_ignore, and set to 1 during
+    dryrun to avoid any action to be taken by incoming TCP/UDP
+  => nattch problem is solved, but transport endpoint problem is still
+     there
+
+** how to solve unclosed pipe problem
+  - close pipes in nsmlib_shutdown
+  - socket was not closed at two places in nsmlib_checkif
+
+** consideration of bad USRCPYMEM
+  - at allocmem, distribution time set to "now"
+    snd.distim = now10ms;
+  - datid is also set to be sent by touchsys
+    nsmd_touchsys(con, SYSPOS(datp), sizeof(*datp));
+  - when the user allocate the memory for the first time, it is probably
+    better to be cleared
+  - adding 100 (= 1 second) to snd.distim in allocmem to avoid sending
+    USRCPYMEM when dat structure is not ready in remote nsmd2, but
+   
+** test procedure
+  - testclient/init-loop/initloop.cc (20180801.2359 version)
+    based on example/client.cc, but repeatedly try b2nsm_init2 if it
+    fails.
+
+*** test procedure 1
+    - run initloop before starting nsmd2
+    - start nsmd2
+      
+*** test procedure 2
+    - run nsmd2 on another host to be a master, with -m10 option
+    - run initloop before starting nsmd2
+    - start nsmd2
+
+*** test procedure 3
+    - run nsmd2 on another host to be a deputy, with -m0 option
+    - run initloop before starting nsmd2
+    - start nsmd2
+    (in this way, bad USRCPYMEM occurs before adding 1 second to snd.distim)
+** fixes/updates summary
+  1. example: source file update
+  2. nsmd2: shmget IPC_CREAT is avoided in dryrun
+  3. nsmd2: ignore connection from local until fully initialized
+  4. corelib: pipe is closed upon init failure
+  5. nsmd2: delay in first USRCPYMEM
+
+* version 1.9.78 - 2018.08.11 (superseding 1952 fix)
+** main target
+ - fix nsmd_do_newmaster, etc, which does not seem to be properly
+   working: for example connection from member to new deputy is missing
+   after master is killed.  "priority" and "generation" are not properly
+   working, either.
+   
+** how to reproduce (can be reproduced with 1970 and 1977)
+ - run nsmd2 on 4 hosts (h1 h2 h3 h4) at the same time
+ - check nsminfo2 at 4 hosts, one M, one D, and two N
+   at h1: D=h2 N=h3 N=h4
+   at h2: M=h1 N=h3 N=h4
+   at h3: M=h1 D=h2
+   at h4: M=h1 D=h2
+ - kill nsmd2 of h1
+ - it becomes
+   (case 1)
+   at h2: D=h3 N=h4 (correct?)
+   at h3: M=h2      (N is missing!)
+   at h4: M=h2      (D is missing!)
+   (case 2)
+   at h2: D=h4 N=h3 (wrong deputy choice!)
+   at h3: M=h2      (D is missing!)
+   at h4: M=h2      (N is missing!)
+ - CON order of h3,h4 at h2 does not seem to matter for D choice
+   
+** how it should work (after fix)
+ - start M@h1 D@h2 N@h3 N@h4
+ - kill M@h1
+   - h2:
+     1. destroyconn h1
+     2. delconn h1
+     3. new M=D (i.e. new M=h2)
+     4. new D=h3 (based on prio/ip)
+     5. setup_daemon h3
+     6. NEWMASTER => h3
+     7. READY <= h3
+     8. setup_daemon everybody-but-h3
+     9. NEWMASTER => h4
+   - h3:
+     1. disconnect h1
+     2. delconn h1
+     3. NEWMASTER <= h3
+     4. READY => h2
+     5. accept h4
+     6. READY <= h4
+   - h4:
+     1. disconnect h1
+     2. delconn h1
+     3. NEWMASTER <= h2
+     4. connect h3
+     5. READY => h3
+
+ - basically the same mechanism when DEPUTY dies, except for setting
+   new M=D
+
+** test procedure
+*** test procedure 1
+ - start 4 nsmd2 exactly at the same time using tmux (race condition)
+ - check nsminfo2 output (with -P option) to see if all connections,
+   generation, priority and ready status are as expected
+ - kill master nsmd2
+ - check nsminfo2 again
+ - repeat this procedure many times
+
+*** test procedure 2
+ - start 5 nsmd2 exactly at the same time using tmux, where the lowest
+   ip host with -m0 (lower priority)
+ - check nsminfo2 output
+ - kill master and deputy nsmd2 at the same time
+ - check nsminfo2 output
+ - repeat this procedure many times
+
+** 48 blocks of changes in nsmd2.cc
+
+   1. l.56   version number and revision history comment
+   2. l.533  addrstr returns "(none)" for -1
+   3. l.1580 init set tcpcon.priority to be nsmd_priority
+   4. l.1616 udpsend htons udpseq
+   5. l.1630 udpsend log for NEWDAEMON and ACKDAEMON
+   6. l.1827 tcpwriteq suppress dbg messages
+   7. l.1916 tcpsend log for READY
+   8. l.2021 tcpsend supress dbg message
+   9. l.2047 tcpsend set head.from if dmsg.from for forward
+  10. l.2096 tcpconnect supress log
+  11. l.2108 tcpconnect supress log
+  12. l.2118 tcpconnect supress dbg
+  13. l.2140 tcpconnect supress dbg
+  14. l.2158 tcpconnect change dbg to log (only useful one in tcpconnect)
+  15. l.2168 newconn contype to ismaster to set sys.master here
+  16. l.2191 ready/prio set, send READY with opt=3
+  17. l.2335 destroyconn generation++ when master switch
+  18. l.2363 destroyconn log for deputy selection
+  19. l.2428 sch_initbcast better log for standing for new master
+  20. l.2441 sch_initbasst better log for select myself as master
+  21. l.2670 setup_daemon better log
+  22. l.2687 setup_daemon add prio in pars[8] higher 16 bit
+  23. l.3594 do_newdaemon use only low 8 bit of prio 
+  24. l.3634 do_newdaemon log fix
+  25. l.3712 do_ackdaemon add more info in dbg
+  26. l.3735 do_ackdaemon priom/priod from pars[8]
+  27. l.3749 do_ackdaemon gen check, warn or log, and set, 
+             sys.master/deputy set in newconn, delconn old deputy,
+  28. l.3804 do_ackdeamon gen set not here
+  29. l.3816 do_ackdaemon log for new gen
+  30. l.3859 do_syscpymem change dbg to log for the first one
+  31. l.3966 do_reqcpymem suppress dbg
+  32. l.4015 do_ready use con of dmsg.from if it is != 0
+             use only low 8 bit of prio, opt=3 handling
+  33. l.4072 do_ready setup_daemon for deputy if from deputy and opt=0
+  34. l.4096 do_ready dbg to log, and add gen info
+  35. l.4123 do_ready dbg to log, and add gen info
+  36. l.4140 do_ready add dbg and log
+  37. l.4174 do_newmaster priom/priod from pars[8]
+  38. l.4212 do_newmaster add log when itwasme
+  39. l.4223 do_newmaster delconn master/deputy condition
+             (superseeding nsm2-1952 diff 7)
+  40. l.4281 do_newmaster sys.master in newconn, send READY to deputy
+  41. l.4294 do_newmaster sys.deputy in newconn, send READY to master
+  42. l.4854 command src, dest, conid for better log
+  43. l.4879 command better recv log
+  44. l.4895 command better recv log
+  45. l.5291 tcprecv log if from
+  46. l.5315 tcprecv set dmsg.from from head.from
+  48. l.5636 main limit prio within 8 bit
+
+** update summary
+ 1. After setup_daemon and NEMASTER to deputy, deputy is sending back
+    READY to new master, and then new master send NEWMASTER to everybody
+    else.  The lack of the first step was the caues of the main problem.
+    (see also "how it should work" section above)
+
+ 2. recv log message updates:
+    1. use -1 when (uint16_t) src/dest==0xffff
+    2. udp seq htons was added when sending
+    3. con not in sys.con is from udp and conid = 0
+
+ 3. priority and start-time are set in nsmd_newconn in the connect side,
+    but setting them in nsmd_do_ready in the accept side may not always
+    work, since CMD_READY may not be sent if master or deputy (i.e., who
+    to receive CMD_READY) changes during startup.
+   
+    Fix: to avoid this case, CMD_READY with opt=3 is sent right after
+    connect in nsmd_newconn.
+
+ 4. con.ready from member node to master/deputy node does not become 1
+    because it is not sys.ready yet in nsmd_newconn.  
+   
+    Fix: since master/deputy node must be already ready, con.ready is
+    always set to 1 in nsmd_newconn.
+
+ 5. 1952-diff-7 update will be superseded
+
+ 6. nsminfo2 with -P option to show prio and ready status
+
+ 7. this RELEASE-NOTE.org file is being updated to add history between
+    1.9.47 and 1.9.75, but still working on 1.9.52
+
+* version 1.9.79 - 2018.08.15 (restoring 1954 fix on conid)
+** main target
+ - fix do_newclient which was not setting sys.conid[nodeid] when
+   IamMaster, and hence causing conid inconsistency
+
+** how to reproduce (can be reproduced with 1953 and 1978)
+ 1. run nsmd2 on host1
+ 2. run "delayedinit2" on host1
+ 3. run nsmd2 on host2 to be a new master
+ 4. run "nsm2sh" on host2
+ 5. send "init" request from nsm2sh to delayedinit2
+    ==> upon init, delayedinit2 set callback for start and stop
+ 6. send "start" request from nsm2sh to delayedinit2
+    ==> but this request never reaches delayedinit2
+
+ (this will not happen if nsmd2 of host1 is the master, or nsmd2 of
+  host2 is started before nsmd2 of host1)
+
+** more explanation
+ - even if conid[nodeid] == 0, sendreq still works because it does a
+   linear search of conid from sys.con
+ - but if conid[nodeid] == 0, do_newreq, do_delreq, do_openmem,
+   do_allocmem do not work
+
+** for next version
+ - in nsmd_do_delclient DELCLIENT may not reach master in tcpwriteq
+   if master dies at the same time of do_delclient.  Probably DELCLIENT
+   must be also sent to and received by the deputy.
+ - deputy should update sys memory and should distribute the redundant
+   info
+
+ (done in 1.9.80: it turned out that updating deputy sys is not a good idea)
+
+** 6 blocks of changes in nsmd2.cc, 2 blocks in nsminfo2.cc
+
+  diff -u nsm2-197{8,9}/daemon/nsmd2.cc |\
+    grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.44   some of old revision comments restored
+   2. l.64   revision update
+   3. l.3456 do_newclient sys.conid[nodeid] fix (restoring 1954 fix)
+   4. l.3521 do_delclient comment for future update
+   5. l.5304 tcprecv suppress log added in 1978
+   6. l.5329 tcprecv suppress log added in 1978
+
+  diff -u nsm2-197{8,9}/daemon/nsmd2.cc |\
+    grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.17   revision update
+   2. l.485  nsminfo_conid fix
+
+* version 1.9.80 - 2018.08.15 (partial fix of "node already exists")
+** main target
+ - fix "node XXX already exists" problem
+
+** how to reproduce
+ 1. run 4 nsmd2 on host1(M) host2(D) host3 host4
+ 2. run "client" on host3
+ 3. kill nsmd2 of host1 and client with killall at the same time using
+    tmux
+ 4. then host2 becomes M and host3 becomes D, and client is still in
+    the node list
+    
+  -- no difference if client runs on host3
+  -- killing nsmd2 of host3 may have the same effect, but not confirmed
+
+** technical details
+ - in nsmd_do_delclient DELCLIENT may not reach master in tcpwriteq
+   if master dies at the same time of do_delclient.
+ - since the problem occurs only when the master is switched, the host
+   which sent delclient can tell if delclient was successful or not when
+   NEWMASTER is received.
+ - sending DELCLIENT again to the new master right after sending READY
+   seems to be the solution, for those local nodes with no conid
+
+ - probably it is not needed, but just in case the process is gone but
+   conid is still there, write a warning and call do_delclient to remove
+   the node.  It is not clear if this case really occurs.
+
+** problem deferred to the next version
+ - checking upon NEWMASTER is not enough, since the new master will
+   not receive NEWMASTER
+ - new master knows it in sch_initbcast, but it is too early since other
+   nsmd2 may yet to be connected
+
+** test procedure
+ 1. run 4 nsmd2 on host1(M) host2(D) host3 host4
+ 2. run "client2 c1" on host3  (client2 is a symbolic link to client)
+ 3. run "client c2" and "client c3" on host3
+ 4. kill nsmd2 of host1 and client2 with killall at the same time using
+    tmux
+ 5. check c1 node and data are gone on host2-4
+
+** what didn't work
+ - sending DELCLIENT to deputy and doing touchsys from deputy may also
+   work, but a trial was not successful.  Failed program is kept as
+   
+   didnt-work/nsmd2.cc.20180815.1150
+
+** 2 blocks of changes in nsmd2.cc
+
+  diff -u nsm2-19{79,80}/daemon/nsmd2.cc |\
+    grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.65   revision update
+   2. l.4333 newmaster send delclient if master is new
+
+* version 1.9.81 - 2018.08.15 (hopefully final fix of "node already exists")
+** main target
+ - complete fix "node XXX already exists" problem, when master and
+   deputy both died at the same time
+
+** how to reproduce
+ 1. run 4 nsmd2 on host1(M) host2(D) host3 host4
+ 2. run "client" on host3
+ 3. kill nsmd2 of host1, nsmd2 of host2 and client with killall at the
+    same time using tmux
+ 4. then host3 becomes M and host4 becomes D, and client is still in
+    the node list
+    
+** technical details
+ - checking upon NEWMASTER is not enough, since the new master will
+   not receive NEWMASTER
+ - new master knows it in sch_initbcast
+ - calling do_delclient in sch_initbcast to clear in master's sys
+ - for any nsmd2 with an old connection, this node list will be updated
+   by nsmd_touchsys
+ - for any nsmd2 which requires a new connection, sys memory will be
+   fully copied again, and hence node list is updated
+
+** test procedure
+ 1. run 4 nsmd2 on host1(M) host2(D) host3 host4
+ 2. run "client2 c1" on host3  (client2 is a symbolic link to client)
+ 3. run "client c2" and "client c3" on host3
+ 4. kill nsmd2 of host1, nsmd2 of host2 and client2 with killall at the
+    same time using tmux
+ 5. check c1 node and data are gone on host3 and host4
+
+** other update
+ - dmsg.dest is unused for DELCLIENT, but set to -1 for safety and
+   possible future use
+
+** 6 blocks of changes in nsmd2.cc
+
+  diff -u nsm2-198{0,1}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+                                    
+   1. l.65   revision update
+   2. l.2316 destroyconn set dmsg.dest = -1 for DELCLIENT
+   3. l.2332 destroyconn set dmsg.dest = -1 for DELCLIENT
+   4. l.2454 sch_initbcast call do_delclient for orphan clients
+   5. l.3517 do_newclient set dmsg.dest = -1 for DELCLIENT
+   6. l.4735 do_allocmem comment on probably unused dmsg.dest for DELCLIENT
+
+* version 1.9.82 - 2018.08.20 (! kill HUP when connection is closed)
+** main target
+   reproduce the tcprecv con table screwup using a rapid fire test
+   program as the test case for the rolled-back 1973 fix to tcprecv
+   
+** how to reproduce the problem
+   - test1982-fire.cc
+     upon receiving start, it waits for keyboard return input
+   - nsmd2 1982
+     kill HUP upon tcpsend error and tcprecv close
+     problem is not easy to reproduce with nsmd2 1981
+
+   1. start nsmd2 on host1 (master)
+   2. start nsmd2 on host2 (deputy)
+   3. start test1982-fire "aaa" on host1
+   4. start test1982-fire "bbb" on host1
+   5. start test1982-fire "ccc" on host2
+   6. start nsm2sh on host1
+   7. type in "fire aaa 100000 ccc" on nsm2sh
+   8. type in "fire bbb 100000 ccc" on nsm2sh
+   9. hit ENTER on aaa and then quickly hit ENTER on bbb
+      (but not at the same timing using tmux)
+      
+** typical errors
+*** case 1
+ last sent 23:41:55.478 DBG: tcpwriteq(7,3) req=1002 len=0 p=[9252,100000] w=24
+ kill HUP pid 2301
+ DBG: command: 0=>2 req=1001 len=0 npar=2 datap=(null) con=2
+ DBG: tcpsend(6,2) f=024cda20(00000000) l=02448be0 q=02448be0 1
+ DBG: tcpsend dmsg.from=2601a8c0
+ DBG: ignored: 2=>0 req=1002 len=0 npar=2 datap=(null)
+ tcprecv(8,3) req=2 0=>0 len=6949 npar=0 p=[268507940,65538] coni=1
+ tcphead 00 00 00 00 - 00 00 00 00
+ tcphead 00 10 1b 25 - 00 01 86 a0
+ tcphead 10 00 1b 24 - 00 01 00 02
+ tcphead 41 ff 41 00 - 00 00 00 00
+ [ASSERT] bad tcphead errcode=4
+ terminating by syscall...
+
+*** case 2
+ DBG: tcprecv(9,3) recvlen=24/34444 recvp=f9d0b8
+
+(34444 is a too large number, and this request is not received by nsmd2)
+
+** technical details
+   1. tcprecv keeps buffers for partially received data
+   2. the buffer is for each conid but totally static
+   3. therefore tcprecv does not know if conid is shifted by delconn
+   4. problem occurs when rapidly receiving from multiple nodes and
+      delconn occurs for them
+   5. while testing the necessity of 1955 trial using test1982-fire
+      program, it was found that tcpwriteq receives "connection reset by
+      peer" when the destination local node is not able to receive
+      (* this itself is another problem *)
+   6. when it happens, the node is disconnected, but the node is still
+      running without knowing about disconnection
+      (* this is the third problem *)
+   7. to overcome the third problem, nsmd2 is changed to send SIGHUP
+      after destroyconn in tcpwriteq
+   8. similar problem was found that if the connection is destroyed upon
+      receiving 0 byte, the local node may be still running
+   9. therefore, nsmd2 is changed to also send SIGHUP after destroyconn
+     in tcprecv
+   10. after these two changes, the condition 4 can be easily produced
+   11. version 1982 is kept for the reproduction of the problem, and
+       the actual fix is tried in the next version
+
+** 4 blocks of changes in nsmd2.cc
+
+  diff -u nsm2-198{1,2}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.67   revision update
+   2. l.1821 kill HUP after destroyconn in tcpwriteq
+   3. l.5466 kill HUP after destroyconn in tcprecv
+   4. l.5693 usage message fix
+
+* version 1.9.83 - 2018.08.20 (* tcprecv local conid shift upon delcon)
+** main target
+ - to restore the 1973 fix and try on the 1982 error case
+
+** test procedure
+   - test1982-fire.cc
+     upon receiving start, it waits for keyboard return input
+
+   1. start nsmd2 on host1 (master)
+   2. start nsmd2 on host2 (deputy)
+   3. start test1982-fire "aaa" on host1
+   4. start test1982-fire "bbb" on host1
+   5. start test1982-fire "ccc" on host2
+   6. start nsm2sh on host1
+   7. type in "fire aaa 100000 ccc" on nsm2sh
+   8. type in "fire bbb 100000 ccc" on nsm2sh
+   9. hit ENTER on aaa and then quickly hit ENTER on bbb
+      (but not at the same timing using tmux)
+      
+   - in the master nsmd2 log file, following non-zero bsiz line was
+     found, to prove that the fix is useful
+     
+     tcprecv/delcon coni=1 conimax=4 bsiz=14
+
+** not in this fix
+   - in nsmd2.cc nsmd_tcpwriteq(), it seems to be checking if the
+     connection would block or not by select, but when too many messages
+     are sent
+     
+   - but in nsmlib2.c nsmlib_send(), if it "would block", it just
+     shutdown and close the socket.
+     
+   - it should be changed not to shutdown and close
+
+** 12 blocks of changes in nsmd2.cc
+   
+  diff -u nsm2-198{2,3}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   
+   1. l.61   restore old revision log
+   2. l.71   revision update
+   3. l.355  tcprecv forward declaration update
+   4. l.681  destroy_clients add delcon=0 to tcprecv
+   5. l.2251 delconn add a call to tcprecv with delcon=1
+   6. l.5231 tcprecv new parameter delcon
+   7. l.5241 tcprecv sockbuf is added, shift shortbufp, longbufp,
+             bsizbuf and sockbuf and just return if delcon
+   8. l.5287 tcprecv bsiz0 is added for LOG
+   9. l.5299 tcprecv sockbuf is added for LOG
+  10. l.5328 tcprecv wouldblock check and LOG but do nothing else
+  11. l.5415 tcprecv bsiz0/sockbuf in LOG if error
+  12. l.5596 loop add delcon=0 to tcprecv
+
+* version 1.9.84 - 2018.08.22 (* kill HUP fix - need verification)
+** main target
+ - quick fix for the case killing all processes in the same process
+   group because pid, nodeid, ipaddr were not checked when kill is
+   called
+
+** observation
+ - all (?) processes of the same user (including sshd and session manager)
+   were killed when nsmd2 was started
+ - other conditions are unknown
+
+** log file example for the target case
+
+nsmd-130.87.227.112-8120.20180822.log
+
+11:41:15.031 recv NEWMASTER(-1,0)<=130.87.227.111(-1,2) p=[-2108169361,-2108169360,..(9)]
+11:41:15.031 newmaster new=130.87.227.111/130.87.227.112 old=130.87.227.111/130.87.228.131 gen=7=>7 prio=1/1
+11:41:15.031 send READY(0,3,0)=>130.87.227.111(2) p0=1
+11:41:15.031 DBG: tcpwriteq(6,2) req=ff16 len=0 n=3 w=28
+11:41:15.073 tcprecv connection closed recvsiz=0
+11:41:15.073 DISCONNECT 130.87.228.131 (conn=3 sock=7 nid=-1 pid=-1)
+11:41:15.073 destroyconn by tcprecv sock=7 at 130.87.228.131
+11:41:15.073 DBG: con.nid = -1
+11:41:15.073 delconn sock 7 conid 3
+11:41:15.073 tcprecv/delcon coni=1 conimax=2 bsiz=0                                                                          
+11:41:15.083 signal HUP
+11:41:15.083 kill HUP pid -1
+11:41:15.083 ACCEPT connection from 130.87.228.131 sock=7 conn=3
+
+(corresponding log at 130.87.228.131 is lost)
+
+** more technical details
+ - kill with pid = -1 sends the signal to all process which it has
+   permission to send the signal (from man 2 kill)
+ - it will not kill itself, but most likely the parent process is killed
+ - if nsmd2 is fully detached, it may survive
+ - in the log file example there is a case that kill HUP pid -1 actually
+   occurred
+
+** 3 blocks of changes in nsmd2.cc
+
+  diff -u nsm2-198{3,4}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.72   revision update
+   2. l.1826 tcpwriteq kill HUP only when islocal and pid > 0 and nid >= 0
+   3. l.5518 tcprecv   kill HUP only when islocal and pid > 0 and nid >= 0
+
+** 4 blocks of changes in c++example/client.cc
+
+   1. l.10   revision update
+   2. l.57   msg() member function declaration for new request MSG
+   3. l.117  msg() member function implementation for new request MSG
+   4. l.185  add_callback for msg()
+
+   target: general MSG callback
+   
+   MSG request is a general nsm2 request which can have any number of
+   pars and any length of datap, and all pars are printed, and printable
+   part of datap is also printed
+
+** 7 blocks of changes in c++example/nsm2sh.cc
+
+   1. l.36   revision update
+   2. l.145  start and stop removed from class definition
+   3. l.161  start and stop removed (init and implementation)
+   4. l.250  unused comment lines removed
+   5. l.282  send_args datap = 0 if not isstr
+   6. l.436  main no more simple_reqs list (anything is accepted)
+   7. l.472  no more siple_req, start, and message fix for ac == 1
+      
+   target: any request to be handled using send_args (except vset, vget)
+
+* version 1.9.85 - 2018.08.23 (tcprecv assert debug)
+** main target
+ - add log message for tcpvrecv for the case nsmd2 dies with assert
+
+** log file example for the target case
+
+
+17:24:34.363 [ASSERT] bad tcphead errcode=5
+17:24:34.363 bsiz0=16 recvsiz/len=18/18 sockbuf=7
+17:24:34.363 tcphead 04 04 10 04 - 1e a1 00 08
+17:24:34.363 tcphead 00 00 00 06 - 00 13 00 00
+17:24:34.363 tcphead 00 00 00 00 - 00 03 00 00
+17:24:34.363 tcphead 00 76 00 00 - 00 05 00 00
+
+- tcphead seems to be just shifted by 2 bytes
+ req = 0x1004 VSET
+ seq = 0x1ea1 = 7841
+ src = 8 = TEST1   (correct)
+ dest = 0 = TEST4  (probably ok)
+ opt = 0
+ npar = 6  (correct for VSET)
+ len = 0x13 = 19
+ from = 0  (correct for local node)
+ par0 = 3    (vtyp = 3)
+ par1 = 0x76 (vlen = 118 ... isn't it large?)
+ par2 = 5    (node size)
+ par3 = ...
+
+** 8 blocks of changes in nsmd2.cc
+
+  diff -u nsm2-198{4,5}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.73   revision update
+   2. l.171  nsmd_dying global variable
+   3. l.733  destroy avoid another destroy while dying
+   4. l.5251 tcprecv define prevbufp, etc to dump previous message
+   5. l.5277 tcprecv assign prevbufp, etc
+   6. l.5353 tcprecv do not ASRT if already dying
+   7. l.5439 tcprecv do not dump for error if already dying
+   8. l.5454 tcprecv print prevbufp, etc upon error
+
+* version 1.9.86 - 2018.08.24 (tcprecv assert debug continued)
+** main target
+ - understand the tcprecv assert problem
+   
+** log file example for the target case
+
+(on host1)
+CON 2   nid=-1  pid=-1  sock=6  rtim=29m49s ev=0s  host=130.87.227.111 1 0 1
+CON 3   nid=-1  pid=-1  sock=7  rtim=29m49s ev=0s  host=130.87.227.110 D 1 0 1
+CON 4   nid=-1  pid=-1  sock=8  rtim=29m49s ev=0s  host=130.87.228.131 1 0 1
+CON 5   nid=-1  pid=-1  sock=9  rtim=29m50s ev=0s  host=130.87.227.112 1 0 1
+CON 6   nid=4   pid=13720 sock=10 rtim=43s    ev=0s  nodeid=4 0 0 0
+NOD 0   AAA     pid/uid=30501/21022 @130.87.227.111 -1
+NOD 1   BBB     pid/uid=23275/21022 @130.87.227.110 -1
+NOD 2   CCC     pid/uid=22996/21022 @130.87.228.131 -1
+NOD 3   DDD     pid/uid=10155/21022 @130.87.227.112 -1
+NOD 4   FIRE    pid/uid=13720/21022 @130.87.227.109 -1
+REQ 0   REQ     code=1000 hash=1491(262184,1000)
+REQ 1   ACK     code=1001 hash=1077(262220,1001)
+
+10:35:50.387 send NEWREQ(0,1,4)=>130.87.227.109(6)
+10:35:50.387 DBG: tcpsend dmsg.from=6de35782
+10:35:50.387 DBG: tcpwriteq(10,6) req=ff18 len=4 p=[4097] w=24
+10:35:50.388 DBG: command: 4=>0 req=1000 len=104 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=3 
+10:35:50.388 DBG: tcpsend dmsg.from=6de35782
+10:35:50.388 DBG: tcpwriteq(7,3) req=1000 len=104 p=[1] w=124
+10:35:50.389 DBG: command: 0=>4 req=1001 len=117 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=6
+10:35:50.389 DBG: tcpsend dmsg.from=6fe35782
+10:35:50.389 DBG: tcpwriteq(10,6) req=1001 len=117 p=[1] w=137
+(skipping 49057 lines)
+10:35:51.401 DBG: tcpsend dmsg.from=6de35782
+10:35:51.401 DBG: command: 4=>2 req=1000 len=124 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=5
+10:35:51.401 DBG: tcpsend(9,5) f=01a0f320(00000000) l=01ff8200 q=01ff8200 1
+10:35:51.401 DBG: tcpsend dmsg.from=6de35782
+10:35:51.401 DBG: command: 0=>4 req=1001 len=72 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=6
+10:35:51.401 DBG: tcpsend(10,6) f=01a0f320(00000000) l=01ff8660 q=01ff8660 1
+10:35:51.401 DBG: tcpsend dmsg.from=6fe35782
+10:35:51.401 DBG: command: 4=>3 req=1000 len=182 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=4
+10:35:51.401 DBG: tcpsend dmsg.from=6de35782
+10:35:51.401 DBG: command: 4=>2 req=1000 len=124 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=5
+10:35:51.401 DBG: tcpsend(9,5) f=01a0f320(00000000) l=01ff8200 q=01ff8200 1
+10:35:51.401 DBG: tcpsend dmsg.from=6de35782
+10:35:51.401 DBG: command: 0=>4 req=1001 len=72 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=6
+10:35:51.401 DBG: tcpsend(10,6) f=01a0f320(00000000) l=01ff8660 q=01ff8660 1
+10:35:51.401 DBG: tcpsend dmsg.from=6fe35782
+10:35:51.401 DBG: command: 4=>3 req=1000 len=182 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=4
+10:35:51.401 tcprecv read: Connection reset by peer conid=2 sock=6 ret=-1 recvp=19ba000
+
+(on host2 BBB nod 1)
+10:35:50.398 DBG: tcprecv(10,5) recvlen=160/237 recvp=26c8d60
+10:35:50.398 DBG: command: 4=>1 req=1000 len=233 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=5
+10:35:50.398 DBG: tcpsend dmsg.from=6de35782
+10:35:50.398 DBG: tcpwriteq(10,5) req=1000 len=233 p=[22] w=253
+10:35:50.398 DBG: tcpsend dmsg.from=6de35782
+10:35:50.398 DBG: tcpwriteq(10,5) req=1000 len=160 p=[30] w=180
+10:35:50.398 DBG: tcpsend dmsg.from=6de35782
+10:35:50.398 DBG: tcpwriteq(10,5) req=1000 len=195 p=[18] w=215
+10:35:50.398 DBG: tcprecv(10,5) recvlen=160/237 recvp=26c8d60
+10:35:50.398 DBG: command: 4=>1 req=1000 len=233 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=5
+10:35:50.398 DBG: tcpsend dmsg.from=6de35782
+10:35:50.398 DBG: tcpwriteq(10,5) req=1000 len=233 p=[22] w=253
+10:35:50.398 tcprecv(10,5) req=1 1=>182 len=0 npar=0 p=[30,1633771873] coni=3
+10:35:50.398 bsiz0=0 recvsiz/len=16/16 sockbuf=10
+10:35:50.398 tcphead 00 00 00 04 - 00 01 00 b6
+10:35:50.398 tcphead 00 00 00 00 - 00 00 00 16
+10:35:50.398 tcphead 00 61 00 1e - 61 61 61 61
+10:35:50.398 tcphead 61 61 61 61 - 61 61 61 61
+10:35:50.398 tcpprev siz=180 / siz0=176 icnt=277404 10:35:50.398
+10:35:50.399 tcpprev 10 10 00 1d - 00 04 00 01
+10:35:50.399 tcpprev 00 00 00 a0 - 6d e3 57 82
+10:35:50.399 tcpprev 00 61 00 1e - 61 61 61 61
+10:35:50.399 tcpprev 61 61 61 61 - 61 61 61 61
+10:35:50.399 [ASSERT] bad tcphead errcode=4
+
+(on host4 DDD nod 3)
+10:35:50.391 DBG: tcpsend dmsg.from=6de35782
+(skipping 59 lines)
+10:35:50.400 DBG: tcpwriteq(8,3) req=1000 len=213 p=[40] w=233
+10:35:50.400 DBG: tcpwriteq(8,3) req=1000 len=213 p=[48] w=233
+10:35:50.400 DBG: tcprecv(8,3) recvlen=15/25317 recvp=15e54d0
+10:35:50.400 DBG: tcprecv(8,3) recvlen=74/25302 recvp=15e54df
+10:35:50.400 DBG: tcprecv(8,3) recvlen=164/25228 recvp=15e5529
+10:35:50.403 DBG: command: 4=>3 req=1000 len=199 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=3
+10:35:50.403 DBG: tcpsend dmsg.from=6de35782
+10:35:50.403 DBG: tcpwriteq(8,3) req=1000 len=199 p=[52] w=219
+10:35:50.400 DBG: tcpwriteq(8,3) req=1000 len=213 p=[40] w=233
+10:35:50.400 DBG: tcpwriteq(8,3) req=1000 len=213 p=[48] w=233
+10:35:50.400 DBG: tcprecv(8,3) recvlen=15/25317 recvp=15e54d0
+10:35:50.400 DBG: tcprecv(8,3) recvlen=74/25302 recvp=15e54df
+10:35:50.400 DBG: tcprecv(8,3) recvlen=164/25228 recvp=15e5529
+10:35:50.403 DBG: command: 4=>3 req=1000 len=199 npar=1 datap=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa con=3
+10:35:50.403 DBG: tcpsend dmsg.from=6de35782
+10:35:50.403 DBG: tcpwriteq(8,3) req=1000 len=199 p=[52] w=219
+10:35:50.403 [ASSERT] tcprecv recvsiz(-231) <= 0
+
+** how the log file was produced
+
+   5 hosts
+   test1985-fire.cc.20180824.1033
+   saved/NSM2Node.h.20180824.1024
+   saved/NSM2Node.cc.20180824.1029
+
+   on all hosts nsmd2 are started
+   on host2 ./test1985-fire aaa
+   on host3 ./test1985-fire bbb
+   on host4 ./test1985-fire ccc
+   on host5 ./test1985-fire ddd
+   on host1 ./test1985-fire fire aaa bbb ccc ddd
+
+   (wait a while)
+
+   on host1 killall nsmd2
+   on host1 start nsmd2
+   on host1 ./test1985-fire fire aaa bbb ccc ddd
+   
+** analysis of the log file of host2
+
+tcphead structure: req(2) seq(2) src(2) dest(2) opt(1) npar(1) len(2) from(4)
+
+10:35:50.398 tcpprev siz=180 / siz0=176 icnt=277404 10:35:50.398
+10:35:50.399 tcpprev 10 10 00 1d - 00 04 00 01
+10:35:50.399 tcpprev 00 00 00 a0 - 6d e3 57 82
+10:35:50.399 tcpprev 00 61 00 1e - 61 61 61 61
+10:35:50.399 tcpprev 61 61 61 61 - 61 61 61 61
+
+tcpprev: req=0x1010 (?) seq=0x1d (?) src=4 (FIRE) dest=1 (BBB) opt=0
+         npar=0 (?) len=0xa0 (160) par0=0x6de3 par1=0x5782
+
+tcpprev is already screwed up: req must be 0x1000, npar must be 1
+
+** further test
+
+MAXPREV was increased up to 100, but tcprecv still found req=1010 for
+the first event, and also req=ffff in some other event.  Probably
+tcpwriteq should be studied in the next version.
+
+** other problem
+
+- SIGINT cannot kill nsmd2, and stuck in localtime, since localtime is
+  not reentrant (localtime_r is reentrant) --- but this is not enough,
+  and further fixed in 1.9.87
+
+** 11 blocks of changes in nsmd2.cc
+
+  diff -u nsm2-198{5,6}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.74   revision update
+   2. l.810  reopenlog localtime => localtime_r
+   3. l.827  reopenlog curp => cur
+   4. l.885  logtime localtime => localtime_r
+   5. l.910  logtime curp => cur
+   6. l.918  logtime curp => cur
+   7. l.5250 tcprecv define more than one prevbufp, etc
+   8. l.5281 tcprecv shift more than one prevbufp, etc
+   9. l.5465 tcprecv print more than one prevbufp, etc
+  10. l.5492 tcprecv assign more than one prevbufp, etc
+  11. l.5718 loop localtime => localtime_r
+
+* version 1.9.87 - 2018.08.25 (tcprecv assert debug done)
+** main target
+ - understand the tcprecv assert problem, also by suspecting tcpwriteq
+   side, by printing all transactions of tcpwriteq and tcprecv
+
+** other problem
+
+- SIGINT cannot kill nsmd2
+
+  reason: localtime_r is not signal safe
+  
+  https://stackoverflow.com/questions/10918007/is-there-a-signal-safe-alternative-to-localtime-r
+
+(gdb) where
+#0  __lll_lock_wait_private ()
+    at ../sysdeps/unix/sysv/linux/x86_64/lowlevellock.S:95
+#1  0x00007f0edd1e5c76 in __tz_convert (timer=0x7f0edd4eeac0 <tzset_lock>, 
+    use_localtime=1, tp=0x7ffe4db891f0) at tzset.c:616
+#2  0x0000563c54b06ffe in nsmd_logtime (buf=0x7ffe4db89300 "") at nsmd2.cc:895
+#3  0x0000563c54b07247 in nsmd_printlog (prompt=0x563c54b1d41a "", 
+    str=0x7ffe4db89370 "calling nsminfo2", isdbg=0) at nsmd2.cc:934
+#4  0x0000563c54b07910 in nsmd_log (fmt=0x563c54b1d1fb "calling nsminfo2")
+    at nsmd2.cc:1027
+#5  0x0000563c54b0697d in nsmd_destroy (code=15) at nsmd2.cc:761
+#6  <signal handler called>
+#7  _IO_vfscanf_internal (s=s@entry=0x7ffe4db8aff0, 
+    format=format@entry=0x7f0edd2b6155 "%hu%n:%hu%n:%hu%n", 
+    argptr=argptr@entry=0x7ffe4db8b118, errp=errp@entry=0x0) at vfscanf.c:1867
+#8  0x00007f0edd198277 in _IO_vsscanf (string=0x563c5579ba14 "9", 
+    format=0x7f0edd2b6155 "%hu%n:%hu%n:%hu%n", args=args@entry=0x7ffe4db8b118)
+    at iovsscanf.c:41
+#9  0x00007f0edd192917 in __sscanf (s=s@entry=0x563c5579ba14 "9", 
+    format=format@entry=0x7f0edd2b6155 "%hu%n:%hu%n:%hu%n") at sscanf.c:32
+#10 0x00007f0edd1e4d5e in parse_offset (whichrule=0, tzp=0x7ffe4db8b208)
+    at tzset.c:236
+#11 __tzset_parse_tz (tz=0x563c5579ba14 "9") at tzset.c:357
+#12 0x00007f0edd1e7438 in __tzfile_compute (timer=1535137726, 
+    localtime@entry=1, 
+    leap_correct=leap_correct@entry=0x7ffe4db8b2c8, 
+    leap_hit=leap_hit@entry=0x7ffe4db8b2c4, tp=tp@entry=0x7ffe4db8b330)
+    at tzfile.c:691
+#13 0x00007f0edd1e5d7f in __tz_convert (timer=0x7ffe4db8b320, use_localtime=1, 
+    tp=0x7ffe4db8b330) at tzset.c:624
+#14 0x0000563c54b06ffe in nsmd_logtime (
+    buf=0x563c54d24cc0 <nsmd_lastmsg+1024> "04:08:46.686 (6,2) req=1001 0=>3 p(1)=[101633,0] len=155 ", 'a' <repeats 79 times>) at nsmd2.cc:895
+#15 0x0000563c54b195cb in nsmd_tcprecv (con=..., delcon=0) at nsmd2.cc:5554
+#16 0x0000563c54b1a036 in nsmd_loop () at nsmd2.cc:5701
+#17 0x0000563c54b1a4ca in nsmd_main (dryrun=0) at nsmd2.cc:5781
+#18 0x0000563c54b1ae26 in main (argc=1, argv=0x7ffe4db8bf30) at nsmd2.cc:5904
+
+** technical details
+
+- how the problem was found: same &head was used from different socket
+
+12:39:38.092 tcprecv(9,4) req=347d 3=>1 len=0 npar=78 head=17e0a5b0 p=[549217,1633771873] coni=2 bsiz=16/16
+12:39:38.092 tcprecv(6,5) req=347d 3=>1 len=0 npar=78 head=17e0a5b0 p=[1633771873,1633771873] coni=3 bsiz=105/105
+12:39:38.092 tcprecv(6,5) req=347d 3=>1 len=0 npar=78 head=17e0a5b0 p=[1633771873,1633771873] coni=3 bsiz=151/151
+
+ => tcprecv(9,4) head and tcprecv(6,5) head overlapping
+
+- in 1983 fix, shortbufp of the disconnected con is reused at 
+  (sys.ncon - NSMCON_OUT), but this is wrong!  It should be at
+  (sys.ncon - NSMCON_OUT - 1).
+
+** 30 blocks of changes in nsmd2.cc
+
+  diff -u nsm2-198{6,7}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.75   revision update
+   2. l.174  nsmd_insignal global variable
+   3. l.486  localtime_r signal safe version
+   4. l.771  destroy set nsmd_insignal
+   5. l.834  brokenpipe set nsmd_insignal
+   6. l.851  reopenlog localtime_r => nsmd_localtime_r
+   7. l.931  logtime localtime_r => nsmd_localtime_r
+   8. l.957  logtime case for nsmd_localtime_r returns error
+   9. l.1089 dumpall set nsmd_insignal
+  10. l.1432 shmopen localtime_r => nsmd_localtime_r
+  11. l.1835 tcpwriteq timeout log (suppress in 1988)
+  12. l.1846 tcpwriteq msglen limit fix
+  13. l.1897 tcpwriteq all message log (suppress in 1988)
+  14. l.2098 tcpwriteq some irrelevant comment (to be removed in 1988)
+  15. l.2361 tcpwriteq some code cleanup
+  16. l.2841 touchsys comment update
+  17. l.2873 touchsys move the variable declaration point
+  18. l.2883 touchsys simplify since q->pos is onlyh for tcpqfirst
+  19. l.2949 touchsys simplify since q->pos is onlyh for tcpqfirst
+  20. l.5364 tcprecv (*) main fix, NSMCON_OUT => NSMCON_OUT - 1
+  21. l.5432 tcprecv more info before ASRT
+  22. l.5477 tcprecv more info in DBG
+  23. l.5487 tcprecv print parameers when head is received (suppress in 1988)
+  24. l.5514 tcprecv print all info when message is received (suppress in 1988)
+  25. l.5551 tcprecv localtime_r => nsmd_localtime_r
+  26. l.5738 loop call nsmd_logtime to update static localtime
+  27. l.5753 loop call nsmd_logtime to update static localtime
+  28. l.5771 loop call nsmd_logtime to update static localtime
+  29. l.5790 loop call nsmd_logtime to update static localtime
+  30. l.5802 loop localtime_r => nsmd_localtime_r
+
+** 4 blocks of changes in c++example/NSM2Node.h
+
+   1. l.34   typedef vec_t and cvec_t
+   2. l.73   logging member function added
+   3. l.100  send and reply functions with both pars and fmt
+             std::vector<int> => vec_t, const => cvec_t
+   4. l.136  send and reply functions with both pars and fmt
+
+** 3 blocks of changes in c++example/NSM2Node.cc
+
+   1. l.12   revision update
+   2. l.176  cvec_t
+   3. l.190  siz+1 to send null-terminated string
+
+* version 1.9.88 - 2018.08.26 (release version for tcprecv assert fix)
+** main target
+ - code and log cleanup after 1987 fix to be used as a release version
+
+** new feature
+ - debug bits are rearranged: bit 0 is to reproduce the log level of
+   1987
+
+** 13 blocks of changes in nsmd2.cc
+
+  diff -u nsm2-198{7,8}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.76   revision update
+   2. l.827  destroy last message added
+   3. l.1837 tcpwriteq DBGBIT(0) for verbose LOG
+   4. l.1903 tcpwriteq DBGBIT(0) for verbose LOG
+   5. l.1912 tcpwriteq DBGBIT(0) for verbose LOG
+   6. l.2008 tcpsend DBGBIT rearrangement
+   7. l.2101 tcpsend remove unnecessary comment
+   8. l.5051 command DBGBIT rearrangement
+   9. l.5321 tcprecv code rearrangement
+  10. l.5488 tcprecv DBGBIT(0) for verbose LOG
+  11. l.5517 tcprecv DBGBIT(0) for verbose LOG
+  12. l.5887 main default debug = 1
+  13. l.5916 main usage update
+
+** 2 blocks of changes in nsmd2.cc
+
+   1. l.10   revision update
+   2. l.215  nsmd_localtime_r if NSMD2INFO
+
+* version 1.9.89 - 2018.09.02 (c++example fix)
+** main target
+ - simplest.cc was added in 1.9.88 without testing => fixed
+ - fix readdat.cc which had an infinite loop when an option was given
+* version 1.9.90 - 2018.09.26 (one more orphan fix, b2lib update)
+** main target
+ - fix one more orphan node bug in nsmd2
+ - fix bugs in b2lib that were found while testing nsmvar and nsm2py
+** how to reproduce the orphan node
+ - start nsmd2 on master host A and deputy host B
+ - start client AAA and BBB on master host A
+ - block port 8120 with iptables on master host A
+   -A INPUT -p tcp -m tcp --dport 8120 -j DROP
+   -A INPUT -p udp -m udp --dport 8120 -j DROP
+   -A OUTPUT -p tcp -m tcp --dport 8120 -j DROP
+   -A OUTPUT -p udp -m udp --dport 8120 -j DROP
+ - (nsmd2 and client AAA and BBB were killed on host A)
+ - check AAA and BBB are still there on host B
+   (it is unavoidable if no info arrives at host B from host A)
+ - restore port 8120 with iptables on master host A
+ - start nsmd2 on host A
+ - check AAA and BBB are still there on host A
+   (should not be there...)
+   
+ - it does not occur if host B is the master, since when tcp is 
+   disconnected, host B does delclient of clients on host A
+   
+** technical details
+  - this is a fix for a bit unusual situation
+  - it is a case when a master nsmd2 network is blocked and nsmd2 is
+    killed during this period
+  - when the network is recovered and nsmd2 is restarted, node info is
+    received from deputy
+  - but the node info may still include client nodes of the master nsmd2
+    which do not exist any more
+  - these have to be cleared when a master nsmd2 is started
+  - clearing has to be made after all node info is received, but before
+    starting any regular operation (i.e., before nsmd_ignore is cleared)
+  - all these initialization is done in sch_initbcast, which is multiply
+    called
+  - the code to clear was existing for the case of really newly starting
+    up as the master, but not when initialized as a master as a result
+    of ackdaemon
+
+** 4 blocks of changes in nsmd2.cc
+  diff -u nsm2-19{88,90}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.77    revision update
+   2. l.2507  initclient is newly made from part of sch_initbcast
+   3. l.2545  sch_initbcast call initclient to clear orphan nodes
+   4. l.2578  sch_initbcast original place for the initclient code
+
+* version 1.9.91 - 2018.10.09 (restoring 1974 and cope with 1978 gen/prio fix)
+** main target
+ - fix nsmd2 1970 (in nsm2-1974) which does not work well with nsmd2 1990
+** how to reproduce the problem
+ - run nsmd2 1990 on host A (master)
+ - run nsmd2 1990 on host B (deputy)
+ - kill nsmd2 1990 of host B
+ - run nsmd2 1970 on host B -> killed
+** technical detail
+ - ackdaemon/newmaster par[8] was extended in nsmd2 1978 to send
+   priority of master and daemon (priom priod)
+ - par[8] lower bit has to be masked with 0xffff to get generation
+ - but it is not done in nsmd2 1970 and generation gets screwed up
+ - and it tries to connect to master again
+** 3 blocks of changes in nsmd2.cc 1970
+  diff -u nsm2-19{70,91}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.54    revision update
+   2. l.3537  ackdaemon par[8] mask with 0xffff to get newgen
+   3. l.3917  newmaster par[8] mask with 0xffff to get newgen
+* version 1.9.92 - 2018.10.29 (* double free fix)
+** main target
+ - fix double free bug which happen in the case --- member nsmd2, whose
+   client is repeatedly sending data to a client of master host, dies
+   when the client of master host and master nsmd2 die at the same time
+** how to reproduce
+ - test1988-fire program
+   -rw-r--r-- 1 nakao belle 4088 Sep 28 16:57 test1988-fire.cc
+   - this program just receives REQ request if <target> is not given
+   - this program repeatedly send REQ requests to <target> if specified
+   - this program does "killall nsmd2" when SIGINT is received
+ - start nsmd2 on master host A, deputy host B, member host C
+ - start "test1988-fire aaa" on host A
+ - start "test1988-fire bbb" on host B
+ - start "test1988-fire ccc aaa bbb" on host C (<target> are aaa and bbb)
+ - kill (ctrl-C) test1988-fire on host A
+ - then nsmd2 of host C dies in an undefined way, e.g., double free
+   pointer
+** technical details
+ - static pointers "longbufp" in nsmd_tcprecv points to the data buffer,
+   which could be freed in nsmd_freeq, but the longbufp pointer is not
+   cleared.
+ - When nsmd_tcprecv is called with delcli option, it tries to free the
+   already-freed longbufp pointer and crashes
+ - In other case, longbufp points to an address which is allocated for
+   a different purpose (most likely for tcpq, and the result is
+   unpredictable.
+** 21 blocks of changes in nsmd2.cc
+  diff -u nsm2-199{0,2}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.78    revision update
+   2. l.365   two more parameters in nsmd_tcprecv forward declaration
+   3. l.535   enum alloctyp_t definition, one more parameter of nsmd_free
+   4. l.558   nsmd_free: alloc_type is added in hidden area
+   5. l.596   nsmd_malloc: alloc_type is added in hidden area
+   6. l.753   nsmd_destroy_clients: one more LOG message
+   7. l.1036  nsmd_error: do not call nsmd_destroy at reentry
+   8. l.1821  nsmd_freeq: call nsmd_tcprecv with to clear longbufp
+   9. l.1923  nsmd_tcpwriteq: debug code (commented out)
+  10. l.1956  nsmd_tcpwriteq: debug code (commented out)
+  11. l.2162  nsmd_tcpsend: one more parameter of nsmd_malloc
+  12. l.2519  nsmd_destroyconn: comment update
+  13. l.3068  nsmd_touchsysq: one more parameter of nsmd_malloc
+  14. l.3084  nsmd_touchsysq: one more parameter of nsmd_malloc
+  15. l.5396  nsmd_tcprecv: two more parameters, freep and dump
+  16. l.5417  nsmd_tcprecv: freep and dump handling
+  17. l.5464  nsmd_tcprecv: clear longbufp after nsmd_free (unnecessary)
+  18. l.5495  nsmd_tcprecv: one more parameter of nsmd_malloc
+  19. l.5538  nsmd_tcprecv: one more parameter of nsmd_malloc
+  20. l.5743  nsmd_tcprecv: clear longbufp after nsmd_free, better LOG
+  21. l.5884  nsmd_loop: one more LOG
+** 2 blocks of changes in nsminfo2.cc
+  timstart display fix (nsmd start time and nsm network start time was swapped)
+* version 1.9.93 - 2018.10.29 (do not die by do_delclient bad ip)
+** main target
+avoid [ASSERT] do_delclient bad ip=
+(no idea how to reproduce the problem)
+
+** 2 blocks of changes in nsmd2.cc
+  diff -u nsm2-199{2,3}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.80    revision update
+   2. l.3757  change assert to warn
+* version 1.9.94 - 2019.05.24 (small fixes, none should be essential)
+** git commits
+87f7b51 2019-04-15 fix: strerror handling when multiple contexts are used
+1933278 2019-04-19 fix: error code when send destination is missing
+75a8f84 2019-05-24 (20181108-mod) nsminfo2 shm dest message added
+1517b47 2019-05-24 (20190218-mod) shm error handling, newmaster messages
+c641aeb 2019-05-24 (20181126-add) b2nsm_nodeproc
+50c1660 2019-05-24 (20190221-fix) make clean of c++-example
+(not in commit messages)
+2019-03-19 Makefile update to avoid unnecessary build/copy and better clean
+** 7 blocks of changes in nsmd2.cc
+  diff -u nsm2-199{3,4}/daemon/nsmd2.cc \
+   | grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.81    revision update
+   2. l.1212  move WARN message from here to LOG or ERRO messages below
+   3. l.1223  new LOG message place 1
+   4. l.1237  new LOG message place 2, ERRO message
+   5. l.4327  change new master message from DBG to LOG
+   6. l.4340  change new master/deputy message from DBG to LOG
+   7. l.4354  change new member message from DBG to LOG
+* version 1.9.95 - 2019.05.29 (nsmstat2 addition and nsmd2 osiz/ocnt/otim fix)
+** main target
+- nsmstat2 program to show network statistics
+- fix nsmd2 to correctly record output stats
+
+** 3 blocks of changes in nsmd2.cc
+  diff -u nsm2-199{4,5}/daemon/nsmd2.cc | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.81    revision update
+   2. l.1927  otim stat begin
+   3. l.1984  otim stat end, ocnt/osiz stat
+
+** more fix
+- nsmlib2.c null sysp handling fix for b2nsm_nodeid and b2nsm_nodeproc
+  (fixed in both of 1.9.94 and 1.9.95)
+
+* version 1.9.96 - 2019.05.30 (fix for gcc-8.2.0 -O SEGV)
+** main target
+- g++ 8.2.0 complains if int function does not return, and for loop
+  inside the function does not stop (and can cause SEGV)
+- problem was in nsmd_initclient function
+- survery nsmd2.cc to correct returns
+
+** test code
+/*
+  g++ 8.2.0 bug?  loop overrun if int function does not return
+
+  with -O, it seems to be an infinite loop
+  /home/usr/erecodaq/belle2/externals/v01-07-01/Linux_x86_64/common/bin/g++ -O f
+oo.cc -o foo
+
+  with -g, it works fine
+  /home/usr/erecodaq/belle2/externals/v01-07-01/Linux_x86_64/common/bin/g++ -g f
+oo.cc -o foo
+ */
+
+#include <stdio.h>
+
+int foo()
+{
+  static int buf[1024];
+  
+  for (int i=0; i<1024; i++) {
+    if (buf[i]) {
+      printf("buf[%d] = %d\n", i, buf[i]);
+    }
+  }
+  // no return
+}
+
+int main(int, char **)
+{
+  foo();
+  printf("foo is done.\n");
+}
+
+** 3 blocks of changes in nsmd2.cc
+  diff -u nsm2-199{5,6}/daemon/nsmd2.cc | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.83    revision update
+   2. l.219   nsmd_sch_initmem should return 0
+   3. l.418   sleep10ms should return 0 at the end
+   4. l.434   sleep1ms should return 0 at the end
+   5. l.883   nsmd_reopenlog can be void
+   6. l.919   nsmd_reopenlog can be void
+   7. l.1389  nsmd_setugid does not need return at the end
+   8. l.1711  nsmd_init does not need return at the end
+   9. l.1765  unused #if 0 block removed
+  10. l.2553  nsmd_initclient can be void
+* version 1.9.97 - 2019.07.25 (new version definition)
+** main target
+- change PROTOCOL version to REQUIRED version and set an allowed range
+  of versions to intercommunicate (versions up to 1.9.96 are no more
+  compatible by this change)
+- store nsmd2 and library versions in shared memory to be accessible by
+  nsminfo2
+- change log file name format
+- nsmstat2 in log file, update nsminfo2 format to fit within 80 columns
+
+** changed files
+- daemon/nsm2.h
+- daemon/nsmsys2.h
+- daemon/nsmlib2.c
+- daemon/Makefile
+- daemon/nsmd2.cc
+- daemon/nsminfo2.cc
+- daemon/nsmstat2.cc
+
+** format changes
+- log filename:
+  (old) {dir/}nsmd-<host>-<port>.<date>.log
+  (new) {dir/}nsmd2-<port>.<date>-<host>.log
+- NSMnod:
+  (old) int16_t rsvi16;
+  (new) uint16_t libver;
+- NSMcon:
+  (old) int32_t rsv32;
+  (new) uint16_t version; int16_t rsv16;
+- NSMsys:
+  (old) int16_t version; int16_t protocol;
+  (new) uint16_t version; uint16_t protocol;
+
+** 38 blocks of changes in nsmd2.cc
+diff -u nsm2{-1996,}/daemon/nsmd2.cc | grep @@ | sed
+'s/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.84    mod: new revision
+   2. l.384   add: extern void nsmstat2()
+   3. l.499   mod: move nsmd_print0 forward to here
+   4. l.854   add(destroy): call nsmstat2
+   5. l.926   mod(reopenlog): log filename format
+   6. l.943   mod: move nsmd_print0 forward from here
+   7. l.983   mod(logtime): PROTOCOL => REQUIRED
+   8. l.1713  mod(init): PROTOCOL => REQUIRED, set own DAEMON version
+   9. l.2320  add(newconn): "ver" param
+  10. l.2346  add(newconn): set con.version
+  11. l.2358  add(newconn): DAEMON_VERSION to CMD_READY pars3
+  12. l.2646  add(sch_initbcast): REQUIRED_VERSION to CMD_NEWDAEMON pars2
+  13. l.2877  mod(setup_daemon): npar 9 => 11
+  14. l.2889  add(setup_daemon): master/deputy.version to pars9-10
+  15. l.2899  mod(setup_daemon): npar 9 => 11
+  16. l.3090  add(setup_client): "libver" param
+  17. l.3140  add(setup_client): set nod.libver
+  18. l.3515  mod(do_delreq): cosmetic change
+  19. l.3588  mod(do_newclient): allow npar == 3
+  20. l.3602  mod(do_newclient): set con.version
+  21. l.3652  mod(do_newclient): libver to setup_client
+  22. l.3808  mod(do_newdaemon): version check logic
+  23. l.3940  mod(do_ackdaemon): param check (2 more params)
+  24. l.3951  mod(do_ackdaemon): param print (2 more params)
+  25. l.3968  add(do_ackdaemon): verm / verd
+  26. l.4000  add(do_ackdaemon): verm to newconn
+  27. l.4020  add(do_ackdaemon): verd to newconn
+  28. l.4152  add(do_ackdaemon): DAEMON_VERSION for CMD_READY
+  29. l.4261  mod(do_ready): param check (>= 4 param)
+  30. l.4290  add(do_ready): set con.version
+  31. l.4403  mod(do_newmaster): param check (>= 11 param)
+  32. l.4412  add(do_newmaster): verm / verd
+  33. l.4520  add(do_newmaster): verm to newconn
+  34. l.4533  add(do_newmaster): verd to newconn
+  35. l.4547  add(do_newmaster): DAEMON_VERSION for CMD_READY
+  36. l.5952  add(loop): call nsmstat2
+  37. l.5979  mod(main): PROTOCOL => REQUIRED
+  38. l.6047  mod(main): PROTOCOL => REQUIRED
+* version 1.9.98 - 2019.09.03 (fix: momentary deputy, tcprecv select timeout)
+** main target
+- nsmd2 fix for the multiple simulataneous startup failure
+  - bug 1 - handling of momentary deputy
+  - bug 2 - handling of tcprecv select timeout
+  - bug 3 - generation leap handling
+  - log output clean up
+- nsminfo to show node uptime
+
+** how to reproduce
+- open tmux with ~10 hosts, and start nsmd2 all at once
+- about once in 10 times, some of the nsmd2's fail to start
+  (or after fixing momentary deputy problem, it shows timeout in log file)
+- in worst case, it took 41 retries to reproduce
+
+** technical detail
+
+- [momentary deputy case]
+  
+  When multiple nsmd2 are starting up at the same time, the
+  master/deputy node may rapidly switch to resolve into the final
+  configuration.  When it happens, there could be a case that a message
+  is sent from a master/deputy, but in the receiver side, the
+  master/deputy is already changed to some other host.  If it happens,
+  nsmd2 was aborted before, but now it just goes on running.
+
+- [tcprecv select timeout]
+  
+  nsmd_select is called nsmd_loop for multiple sockets, and nsmd_tcprecv
+  is called only when the fdset bit is set.  But in nsmd_tcprecv in
+  which select system call is called again only for the particular
+  socket, the fdset bit is not set and it waits for time out.  This is
+  quite strange, but no miscoding has been found.  It happens on SL5 and
+  SL7, so this is not a particular kernel/system library problem.  So
+  there still could be a misuse of the system call.
+  
+  More bad problem was that since timeout was not expected, nsmd2 tries
+  to read from the socket and gets stuck.  It happens for the connection
+  to the deputy which usually does not send anything, and the nsmd2 is
+  waiting for ever in read.
+  
+  It seems the second select timeout can be simply ignored.  With a
+  short timeout (10ms), there is almost no effect.
+
+- [generation leap]
+
+** changes in nsminfo2
+
+- the time when the node is started (or disappeared) is kept in the
+  shared memory, but there has been no way to read.  Since nsminfo2 was
+  updated to have more space in the node lines, and the pointer to data
+  is not so useful, fixed 9 character long space is now used to show the
+  uptime since the node is started (or downtime since the ndoe is
+  disappeared).
+
+- since pointer to data is removed, data pointer consistency check is
+  added.
+
+- node name and data name is added to the data reference list.
+
+** 43 blocks of changes in nsmd2.cc
+  diff -u nsm2-199{7,8}/daemon/nsmd2.cc | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.85    revision update
+   2. l.307   add: nsmd_info macro
+   3. l.368   add: nsmd_info fwd decl, mod: nsmd_tcpaccept
+   4. l.781   add: nsmd_tcpaccept arg to tell from where it is called
+   5. l.1128  add: nsmd_info function
+   6. l.1862  add: log when EINTR/EAGAIN in tcpwriteq select
+   7. l.1932  mod: WARN -> LOG when write error
+   8. l.2089  add: opt in LOG of tcpsend
+   9. l.2146  mod: log message for DISCONNECT
+  10. l.2248  mod: log message in tcpconnect
+  11. l.2295  mod: log message in tcpconnect
+  12. l.2303  mod: log message in tcpconnect
+  13. l.2329  mod: log message in tcpconnect
+  14. l.2342  add: isreconnect arg for newconn
+  15. l.2357  mod: code rearrage (no effective change)
+  16. l.2371  mod: code rearrage (no effective change)
+  17. l.2382  mod: send ready with opt=0 when isreconnect
+  18. l.2439  mod: code rearrage (no effective change)
+  19. l.2453  mod: code rearrage (no effective change)
+  20. l.2521  FIX: no need to abort when deputy is momentarily lost
+  21. l.4033  mod: ackdaemon log message
+  22. l.4278  del: redundant DBG message
+  23. l.4316  mod: WARN -> INFO when I'm no more deputy/master
+  24. l.4445  FIX: generation leap allowance
+  25. l.4477  add: LOG before destroyconn
+  26. l.4486  mod: LOG before delconn
+  27. l.4504  mod: LOG before delconn
+  28. l.4551  mod: sending READY in newconn instead of sending READY here
+  29. l.4564  mod: sending READY in newconn instead of sending READY here
+  30. l.5160  mod: code rearrage (no effective change)
+  31. l.5188  add: cut redundant info shown later
+  32. l.5314  add: opt in LOG
+  33. l.5325  add: tcpaccept to log from where it is called
+  34. l.5336  add: tcpaccept to log from where it is called
+  35. l.5348  mod: tcpaccept LOG message
+  36. l.5360  add: tcpaccept to log from where it is called
+  37. l.5381  add: tcpaccept to log from where it is called
+  38. l.5396  mod: code rearrage (no effective change)
+  39. l.5411  mod: code rearrage (no effective change)
+  40. l.5609  FIX: select timeout handling in tcprecv
+  41. l.5846  mod: move place of disconnect LOG from here
+  42. l.5854  mod: move place of disconnect LOG to here
+  43. l.5954  mod: tcpaccept call
+* version 1.9.99 - 2020.01.22 (fix: node in use, bad tcphead)
+** main target
+- fix major nsmd2 bugs
+  - nsmd2 not in use bug: uncleared node preventing new process start
+  - nsmd2 bad tcphead bug: master nsmd2 dies by receiving a corrupt header
+
+** how to reproduce
+- test1999-tx and test1999-rx programs, just keep sending some dummy
+  requests with no wait
+
+- to reproduce "not in use"
+  four nsmd2: A(master) B(deputy) C D
+  one more nsmd2 in repeat mode at E: repeat 1000 ./nsmd2 -o
+  run test1999-rx CCC     at C
+  run test1999-tx DDD CCC at D
+  run test1999-rx BBB     at B
+  run test1999-tx EEE BBB at E
+  killall -STOP nsmd2 at A
+  killall nsmd2 at E  (next nsmd2 will immediately start)
+  killall -CONT nsmd2 at A
+  (then EEE is not cleared in node list of A)
+
+- to reproduce bad tcphead
+  four nsmd2: A(master) B(deputy) C D
+  test1999-rx CCC at C
+  test1999-tx DDD CCC at D
+  killall -STOP nsmd2 at A   (test1999-tx dies with code -113 select timeout)
+  test1999-tx DDD CCC at D   (test1999-tx dies with code -119 in initcli)
+  killall -CONT nsmd2 at D   (nsmd2 at A dies with "bad tcphead")
+
+** technical detail
+- [not in use case]
+
+  When master nsmd2 is too busy, it may fail to detect the connection
+  close when a member nsmd2 dies.  In the previous code, it tries to
+  reuse the connection.  By doing so, the client nodes are uncleared,
+  and the same node name cannot be reused any more.
+  
+  If nsmd2 accepts a new connection from the IP address which is not
+  disconnected yet, no information exchange is made yet and it is not
+  known whether the process was restarted, but it is safe to assume that
+  the other side is restarted.  So, nsmd_destroyconn should be called
+  from nsmd_tcpaccept in this case.
+
+- [bad tcphead case]
+
+  It was not yet fully understood how a newclient procedure affects the
+  internal queue when the connection to the master nsmd2 is in
+  wait-select status.  But since it is not possible to complete the
+  newclient request, it can be rejected at the member nsmd2 to avoid
+  further queue corruption.
+  
+  The master nsmd2 is not yet immune to a bad header and it should
+  disconnect such a connection instead of dying, but after a member
+  nsmd2 is disconnected by master, this member nsmd2 does not reconnect
+  to the original master since deputy does not tell it.  The member
+  nsmd2 should ask the deputy about it, but such a mechanism has to be
+  newly implemented.
+
+** updated files (other than nsmd2)
+*** corelib, b2lib
+- unnecessary printf is removed
+- nsmlib_logging returns previous value to control logging from application
+- nsmlib_nodepid function is added
+- updated nsmlib_call log message for unregistered request
+- nsmsys2.h should not be included in nsmlib2.h
+- error code for read/write timeout are updated
+- b2nsm_wait waits one second for nsmlib2_recv even after waited for select
+
+*** daemon/Makefile
+- nsmd2 static link version is added as an option target for CentOS6/SL6
+
+*** c++example/NSM2Node.cc, NSM2Node.h
+- logging() is updated
+- reply() is added
+- reply_state() is added
+- from(&msg) is added in addition to from()
+
+*** c++example/nsm2.sh
+- REJECT is added
+- vset is fixed
+
+** 10 blocks of changes in nsmd2.cc
+  diff -u nsm2-199{8,9}/daemon/nsmd2.cc | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.86    revision update
+   2. l.900   (cosmetics)
+   3. l.913   nsmd_reopenlog to reuse tm buffer of nsmd_logtime
+   4. l.996   nsmd_reopenlog to reuse tm buffer of nsmd_logtime
+   5. l.1880  log message update to study "bad tcphead"
+   6. l.2467  (cosmetics, broken comment removed)
+   7. l.3626  newclient NSMENGMASTER when master is in NSMDC_OK
+   8. l.5365  tcpaccept destroyconn instead of shutdown/close
+   9. l.5419  (cosmetics)
+  10. l.5777  (comment added)
+
+* version 2.0.00 - 2020.01.27 (fix: SEGV)
+** changes in nsmstat2.cc
+- access to sys.nod[con.nid] results in SEGV when con.nid < 0, although
+  the mechanism to get con.nid == -1 is not identified
+
+- simple check is added before accessing sys.nod[con.nid] in nsmstat2.cc
+
+* version 2.0.01 - 2020.03.14 (add: localhost, fix: SEGV on 32-bit host)
+** use of localhost
+- Originally, localhost was rejected as NSM2_HOST, since then inter-host
+  communication is not possible and there is no need for using
+  localhost.
+
+- However, there is a need to use NSM2 just for inter-process
+  communication within a single host, especially when bridged with
+  another NSM2 network.
+
+- From this version, localhost can be set as NSM2_HOST.
+
+** changes in nsmstat2.cc
+- %ld has been used to print int64_t variables in printf variants, but
+  this works only on 64-bit linux hosts (and it is not even guaranteed).
+  On a 32-bit linux host, %ld corresponds to a 32-bit integer, and if %s
+  appears later in the format string, it can cause a crash, depending on
+  the values in the stack.
+
+- Correct way to print int64_t in printf is to use PRId64, but this
+  makes the code very messy.  Instead, all int64_t variables are
+  converted to long long int before printing.  This may end up in
+  conversion into a non-64-bit integer, but at least it should not
+  crash.
+  
+** 9 blocks of changes in nsmd2.cc (w.r.t. 1.9.99)
+  diff -u nsm2-{1999,2001}/daemon/nsmd2.cc | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.89    revision update
+   2. l.1613  udpopen print interface when not AF_INET
+   3. l.1627  udpopen accept LOOPBACK even if BROADCAST is not supported
+   4. l.1666  udpopen clear ip address for loopback (though it is already 0)
+   5. l.1781  udpsend do not process if loopback
+   6. l.1796  udpsend move sockadp to upper place
+   7. l.2431  delcon print sys.ncon
+   8. l.5299  udprecv silently return if loopback
+   9. l.5375  tcpconnect do not reject if loopback
+* version 2.0.02 - 2020.04.22 (add: killnsm2, mod: nsmd2.cc code cleanup)
+** killnsm2
+since it is not trivial to find a nsmd2 process from a particular port
+from ps output (sometimes nsmd2 -p XXXX, sometimes nsmd2:XXXX), a
+dedicated program is introduced to kill nsmd2 based on the port number
+or remove the stale shared memory.
+
+usage: ./killnsm2 [-q] {-a|all|<port> [<more-port> ...]}
+ -n  dryrun
+ -q  quiet
+ -v  verbose
+ -a  all ports
+
+** fix in nsminfo2.cc
+- ENOENT errno handling is fixed
+
+** changes in nsmd2.cc
+- motivation: preparation for chasing the known rare nsmd2 bugs
+- no change in the functionality
+- many commented out code fragments are removed
+- fitting into 80 columns
+- improved annotations
+- reordered functions in a more reasonable way
+
+* version 2.0.03 - 2020.05.20 (fix: bad tcphead, node already exist)
+** main targets and deferred targets
+- fixing three major nsmd2 bugs
+  - bad tcphead (due to incorrect handling of newclient failure)
+  - node already exist
+  - unregistered req crashes nsmd2
+** fix for bad tcphead in newclient failure
+- when NSMENODEEXIST is returned upon newclient but the starting-up
+  client process is already gone, it tries to send DELCLIENT, but with
+  an incorrect argument, by setting src to be NSMENODEEXIST and causing
+  a bad header
+- a new way of DELCLIENT is added, which is enabled only when the it
+  detects the same node name at the same host
+** fix for node already exist
+- since existence of node can be checked in nsmlib2, a "force" flag is
+  added in "newclient" request if the node in the shared memory does
+  not exist any more
+** fix for unregistered req
+- there is no reason to assert and die for an unregistred req id
+** updating NSM_REQUIRED_VERSION to 1999
+** changes in nsmlib2.c
+  diff -bu nsm2-{2002,2003}/corelib/nsmlib2.c | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+
+   1. l.35    revision comment update
+   2. l.374   add: NSMENODEHERE (to distinguish from NSMENODEEXIST)
+   3. l.415   add: NSMENOSUCHREQ and NSMEBADHASH
+   4. l.987   fix: NSMETIMEOUTR instead of NSMEUNEXPECTED (-119)
+   5. l.1375  fix: NSMETIMEOUTW instead of NSMETIMEOUT
+   6. l.1396  fix: NSMETIMEOUTW instead of NSMETIMEOUT
+   7. l.1421  add: initcli to check local node
+   8. l.1447  add: initcli send force flag
+   9. l.1472  add: initcli NSMENODEHERE handling
+  10. l.1526  mod: reqid report NSMENOSUCHREQ / NSMEBADHASH
+  11. l.1552  add: sendreq one second penalty if reqid error
+  12. l.1668  mod: statmem return NSMENOMEM
+
+** changes in nsmd2.cc
+  diff -bu nsm2-{2002,2003}/daemon/nsmd2.cc | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+  (this time, -b option is added in diff)
+   1. l.10    add: NSM_DAEMON_DEBUG
+   2. l.97    revision comment update
+   3. l.304   comment: DELREQ is unused
+   4. l.368   comment: DBGBIT usage
+   5. l.685   isvalidname: improved check
+   6. l.768   logtime: logfile buffer size (detected by g++ 9.3.0)
+   7. l.844   logtime: print NSM_DAEMON_DEBUG if non-zero
+   8. l.1891  tcpwriteq: old/unused DBGBIT moved from 0 to 7
+   9. l.1936  tcpwriteq: new DBGBIT 0 to dump all write
+  10. l.1986  tcpwriteq: old/unused DBGBIT moved from 0 to 7
+  11. l.2950  setup_daemon: add comment on how udpsend is chosen
+  12. l.3145  setup_client: add force option
+  13. l.3157  setup_client: do force option
+  14. l.3220  setup_req: add checkonly option
+  15. l.3234  setup_req: do checkonly option
+  16. l.3490  do_newreq: do not ask master if the req is already there
+  17. l.3612  do_newclient: one more pars to force new client
+  18. l.3624  do_newclient: ifndef for debug purpose
+  19. l.3653  do_newclient: use nsmd_isvalidname instead of local code
+  20. l.3686  do_newclient: pass force option to nsmd_setup_client
+  21. l.3722  do_newclient: new way of sending DELCLIENT upon newclient
+  22. l.3753  do_delclient: new way of doing DELCLIENT upon newclient
+  23. l.4074  do_ackdaemon: do not delconn myself
+  24. l.4522  do_ackdaemon: do not delconn myself
+  25. l.4542  do_ackdaemon: do not delconn myself
+  26. l.4902  do_allocmem: fix isvalidname param
+  27. l.5676  tcprecv: new DBGBIT 0 to dump all read
+  28. l.5731  tcprecv: old/unused DBGBIT moved from 0 to 7
+  29. l.5752  tcprecv: old/unused DBGBIT moved from 0 to 7
+  30. l.5766  tcprecv: unregistered req should not crash nsmd2
+  31. l.5840  tcprecv: fix ip address byte order in the DBG message
+  32. l.6152  main: print NSM_DAEMON_DEBUG if non-zero
+* version 2.0.04 - 2020.05.20 (fix: close fd 0,1,2 when running background)
+** main targets
+- nsmd2 does not gracefully run in background when it is invoked from
+  remote via ssh, because it does not close fd 0,1,2 (tty) although they
+  are unused
+- can be solved by just closing them
+** changes in nsmd2.cc
+  diff -bu nsm2-{2003,2004}/daemon/nsmd2.cc | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.11    version number update
+   2. l.101   revision comment update
+   3. l.6259  main: close fd 0,1,2 just before execvp
+* version 2.0.05 - 2020.05.22 (fix: fd=0 for udp, eliminate startup log in -b)
+** main targets
+- 1. quick fix of the bug in 2.0.04: after fd 0,1,2 are closed, the
+     first file descriptor for the UDP socket is chosen to be 0,
+     but the socket was (incorrectly) required to be > 0
+- 2. eliminate unnecessary log file lines when started with -b in the
+     dryrun (i.e., checks made before invoking the background process),
+     and make it easier to find in log file when nsmd2 is started
+     while it is already running
+- 3. nsmkill2 update
+  3.1 return proper code (also shown in usage)
+  3.2 dryrun option to be decoupled from verbose option
+- 4. nsminfo2 update, not to show when process is not running
+** changes
+  diff -bu nsm2-{2004,2005}/daemon/nsmd2.cc | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.11    version number update
+   2. l.102   revision comment update
+   3. l.193   nsmd_dryrun global variable
+   4. l.753   print0: dryrun handling
+   5. l.763   print1: dryrun handling
+   6. l.846   logtime: dryrun handling
+   7. l.867   logtime: dryrun handling
+   8. l.884   logtime: dryrun handling
+   9. l.904   printlog: dryrun handling
+  10. l.1177  destroy: dryrun handling
+  11. l.1717  init: dryrun handling
+  12. l.5983  select: allow fd=0
+* version 2.0.06 - 2020.06.03 (fix: nsmlib2.c sysp->nnod)
+** changes in nsmlib2.c
+% diff -bu nsm2-{2005,2006}/corelib/nsmlib2.c | grep @@ | sed
+  's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.37    revision comment update
+   2. l.1429  fix: sysp->nnod should be converted with ntohs
+* version 2.0.07 - 2020.06.17 not yet as a new release
+** new feature for killnsm2
+- 2020.06.15
+  errno == EPERM returns RET_EPERM (=4) instead of RET_FAILED
+  (to be included in the next release)
+- 2020.06.17
+  try to open NSMmem with 0664 to check if nsmd2 is accessible,
+  and return RET_EACCES (=5) if errno == EACCESS
+** fix
+- 2021.03.15
+  corelib: nsmlib_parsefree was missing in nsmlib_allocmem, causing
+  memory leak (it has been correctly called in nsmlib_openmem and
+  nsmlib_readmem)
+
+* version 2.0.08 - 2022.04.25 (mod: nsmd2 ackdaemon/allocmem handling)
+** main targets
+- better handling of spurious ACKDAEMON from possibly isolated nsmd2
+  - previous generation based checking could not ignore
+- better handling to avoid "data already exist" error
+  - check the owner of the memory whether it is used by a running
+    process
+
+** how to reproduce
+- ACKDAEMON problem
+  - five nsmd2: A(master) B(deputy) C D E
+  - nsmd2.cc is crafted to ignore UDP for E from A and B
+  - start all 5 nsmd2, kill C, and start C again
+  - C should reconnect to A/B, but previously it was confused by UDP from E
+- data already exist error
+  - three nsmd2: A(master) B(deputy) C
+  - start client on C with data
+  - fixnsm2 -n client        # node is removed, data is not removed
+  - kill -STOP nsmd2 of A    # to stop update from C
+  - kill nsmd2 of C          # to clear node locally, too
+  - start nsmd2 of C         # data is not removed yet, but no client running
+  - start client on C with data
+    # previously, client did not start due to data already exist error,
+    # which is fixed in this version
+
+** technical details
+- previously, a faulty ACKDAEMON request could easily overwrite the
+  correct master/deputy setting, causing isolated NSM2 network island
+  - previously, protection relied only on "generation" with the
+    assumption that newly started second master must have a small
+    generation
+  - but it turned out that generation could become large by bouncing the
+    mastership exchange inside a small nsmd2 network island, and thus
+    could not be a reliable variable
+- new approach
+  - master with more connected member nsmd2 hosts would be the main NSM2
+    network
+  - master with no deputy is probably a newly started second master
+  - master with a larger priority should be priotized
+  - master with a lower IP address should be priotized
+  - generation is no more used as the measure
+  - send KILL UDP request (ACKDAEMON with no pars) to the second nsmd2
+
+** other fixes
+- nsmlib2.c
+  - fix uint16_t to int conversion error for -1, which should not
+    usually happen, but it happened during the debugging process
+    (probably cannot be reproduced in a stable versions of nsmd2)
+- nsmparse2.c
+  - fix gcc warning: array size could be smaller than possible maximum
+
+** changes in nsmlib2.c
+  diff -bu nsm2-{2007,2008}/corelib/nsmlib2.c | grep @@ | sed
+  's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.39    revision comment update
+   2. l.1431  correctly convert uint16_t to int
+
+** changes in nsmsys2.h
+  diff -bu nsm2-{2007,2008}/daemon/nsmsys2.h | grep @@ | sed
+  's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.283  add comments
+   2. l.304  add comments
+   3. l.312  convert int16_t rsv16[2] to ndaemon and rsv16
+
+** changes in nsmd2.cc
+  diff -bu nsm2-{2007,2008}/daemon/nsmd2.cc | \
+   grep @@ | sed 's/.*+/l./;s/,.*//' | cat -n | sed 's/.l/. l/;s/^  //'
+   1. l.11    version number update
+   2. l.103   revision comment update
+   3. l.2957  ACKDAEMON npar 11 -> 12
+   4. l.2971  count number of connected nsmd2 for pars[11]
+   5. l.2990  nsmd_udpsend update for increased npar
+   6. l.4034  treat npar=2 case as a KILL request
+   7. l.4065  move non-UDP case handling to above
+   8. l.4076  new logic to detect spurious ACKDAEMON request
+   9. l.4150  save the number-of-connected-nsmd2-at-master
+  10. l.5073  orphan memory can be reused for the same owner or no ipaddr
+  11. l.5404  commented out debug code for testing
